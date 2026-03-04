@@ -3,18 +3,18 @@ import { motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { BusinessType, PriceTable } from "@/types/priceTable";
+import type { BusinessType, Business } from "@/types/priceTable";
 import { businessTypeLabels, businessTypeIcons } from "@/types/priceTable";
 
-interface CreateTableDialogProps {
+interface CreateBusinessDialogProps {
   open: boolean;
   onClose: () => void;
-  onCreate: (table: PriceTable) => void;
+  onCreate: (business: Business) => void;
 }
 
 const businessTypes: BusinessType[] = ['veterinaria', 'petshop', 'cabeleireiro', 'estetica', 'outro'];
 
-const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) => {
+const CreateBusinessDialog = ({ open, onClose, onCreate }: CreateBusinessDialogProps) => {
   const [name, setName] = useState("");
   const [selectedType, setSelectedType] = useState<BusinessType | null>(null);
 
@@ -24,9 +24,7 @@ const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) 
       id: crypto.randomUUID(),
       name: name.trim(),
       businessType: selectedType,
-      services: [
-        { id: crypto.randomUUID(), name: "", price: "", duration: "" },
-      ],
+      tables: [],
       createdAt: new Date(),
     });
     setName("");
@@ -54,7 +52,7 @@ const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) 
       >
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold" style={{ fontFamily: 'var(--font-heading)' }}>
-            Nova Tabela de Preços
+            Novo Negócio
           </h2>
           <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8">
             <X className="h-4 w-4" />
@@ -64,10 +62,10 @@ const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) 
         <div className="space-y-5">
           <div>
             <label className="text-sm font-medium text-muted-foreground mb-2 block">
-              Nome da tabela
+              Nome do negócio
             </label>
             <Input
-              placeholder="Ex: Banho e Tosa Premium"
+              placeholder="Ex: Instituto Lazaro"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="h-11"
@@ -103,7 +101,7 @@ const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) 
             className="w-full h-11 text-base font-semibold"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Criar Tabela
+            Criar Negócio
           </Button>
         </div>
       </motion.div>
@@ -111,4 +109,4 @@ const CreateTableDialog = ({ open, onClose, onCreate }: CreateTableDialogProps) 
   );
 };
 
-export default CreateTableDialog;
+export default CreateBusinessDialog;
