@@ -4,14 +4,19 @@ export interface ServiceItem {
   id: string;
   name: string;
   price: string;
-  duration?: string;
 }
 
 export interface PriceTable {
   id: string;
   name: string;
-  businessType: BusinessType;
   services: ServiceItem[];
+}
+
+export interface Business {
+  id: string;
+  name: string;
+  businessType: BusinessType;
+  tables: PriceTable[];
   createdAt: Date;
 }
 

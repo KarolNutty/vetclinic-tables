@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Trash2, GripVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,13 +11,7 @@ interface ServiceListProps {
 
 const ServiceList = ({ services, onUpdate }: ServiceListProps) => {
   const addService = () => {
-    const newService: ServiceItem = {
-      id: crypto.randomUUID(),
-      name: "",
-      price: "",
-      duration: "",
-    };
-    onUpdate([...services, newService]);
+    onUpdate([...services, { id: crypto.randomUUID(), name: "", price: "" }]);
   };
 
   const updateService = (id: string, field: keyof ServiceItem, value: string) => {
@@ -30,11 +23,10 @@ const ServiceList = ({ services, onUpdate }: ServiceListProps) => {
   };
 
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-[1fr_120px_100px_40px] gap-3 px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+    <div className="space-y-2">
+      <div className="grid grid-cols-[1fr_120px_40px] gap-3 px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
         <span>Serviço</span>
         <span>Preço (R$)</span>
-        <span>Duração</span>
         <span></span>
       </div>
       <AnimatePresence mode="popLayout">
@@ -45,7 +37,7 @@ const ServiceList = ({ services, onUpdate }: ServiceListProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.2 }}
-            className="grid grid-cols-[1fr_120px_100px_40px] gap-3 items-center group"
+            className="grid grid-cols-[1fr_120px_40px] gap-3 items-center group"
           >
             <div className="flex items-center gap-2">
               <GripVertical className="h-4 w-4 text-muted-foreground/40 opacity-0 group-hover:opacity-100 transition-opacity cursor-grab" />
@@ -60,12 +52,6 @@ const ServiceList = ({ services, onUpdate }: ServiceListProps) => {
               placeholder="0,00"
               value={service.price}
               onChange={(e) => updateService(service.id, "price", e.target.value)}
-              className="border-transparent bg-secondary/50 focus:bg-card focus:border-input transition-all"
-            />
-            <Input
-              placeholder="30min"
-              value={service.duration}
-              onChange={(e) => updateService(service.id, "duration", e.target.value)}
               className="border-transparent bg-secondary/50 focus:bg-card focus:border-input transition-all"
             />
             <Button
